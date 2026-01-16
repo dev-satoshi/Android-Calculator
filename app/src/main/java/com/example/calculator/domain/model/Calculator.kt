@@ -11,6 +11,14 @@ class Calculator {
     tokens.add(Token.Number("$digit".toDouble()))
   }
 
+  // 数値文字列を入力（複数桁や小数点対応）
+  fun inputNumberString(numberStr: String) {
+    val number = numberStr.toDoubleOrNull()
+    if (number != null) {
+      tokens.add(Token.Number(number))
+    }
+  }
+
   // 演算子を入力
   fun inputOperator(op: Char) {
     if (tokens.lastOrNull() is Token.Operator) throw IllegalStateException("連続演算子")

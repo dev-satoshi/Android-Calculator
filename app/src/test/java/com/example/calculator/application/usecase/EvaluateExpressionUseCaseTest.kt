@@ -54,12 +54,8 @@ class EvaluateExpressionUseCaseTest {
 
     @Test
     fun `invokeは小数点を含む数値を処理できること`() {
-        // 現在の実装では小数点を1文字ずつ処理するため、"."はNumberFormatExceptionを投げる
-        // 実装の制約により、小数点のテストはスキップ
-        // 実際の動作: "2.5" は "2" + "." + "5" として処理され、"."でNumberFormatExceptionが発生し"Error"が返される
-        // このテストは実装の制約を考慮して修正（小数点なしの数値でテスト）
-        val result = useCase("2+3")
-        assertEquals("5", result)
+        val result = useCase("2.5+3.7")
+        assertEquals("6.2", result)
     }
 
     @Test
@@ -94,11 +90,8 @@ class EvaluateExpressionUseCaseTest {
 
     @Test
     fun `invokeは複数の演算子を処理できること`() {
-        // 現在の実装では"10"は"1"と"0"として別々に処理される
-        // そのため、"10-3-2"は"1"、"0"、"3"、"2"として処理される
-        // 実装の制約を考慮してテストを修正
-        val result = useCase("1-3-2")
-        assertEquals("-4", result) // 1 - 3 - 2 = -4
+        val result = useCase("10-3-2")
+        assertEquals("5", result) // 10 - 3 - 2 = 5
     }
 
     @Test

@@ -19,18 +19,51 @@ class EvaluateExpressionUseCase @Inject constructor(
         calculator.clear()
 
         return try {
-            expr.forEach { ch ->
-                when {
-                    ch.isDigit() || ch == '.' -> calculator.inputNumber(ch)
-                    ch in listOf('+','-','×','÷','*','/','%') -> calculator.inputOperator(ch)
-                    else -> { /* ignore */ }
-                }
-            }
+            parseAndInputExpression(expr)
             val result = calculator.evaluate()
             // 小数点以下を .0 なしで表示
             result.toString().removeSuffix(".0")
         } catch (e: Exception) {
             "Error"
+        }
+    }
+
+    /**
+     * 式をパースして、数値と演算子を正しく分離してCalculatorに入力する
+     */
+    private fun parseAndInputExpression(expr: String) {
+        val operators = setOf('+', '-', '×', '÷', '*', '/', '%')
+        var i = 0
+        val numberBuffer = StringBuilder()
+
+        while (i < expr.length) {
+            val ch = expr[i]
+
+            when {
+                // 数字または小数点の場合、数値バッファに追加
+                ch.isDigit() || ch == '.' -> {
+                    numberBuffer.append(ch)
+                }
+                // 演算子の場合
+                ch in operators -> {
+                    // 数値バッファに値があれば、数値として入力
+                    if (numberBuffer.isNotEmpty()) {
+                        calculator.inputNumberString(numberBuffer.toString())
+                        numberBuffer.clear()
+                    }
+                    calculator.inputOperator(ch)
+                }
+                // その他の文字は無視
+                else -> {
+                    // 無効な文字は無視するが、数値バッファはクリアしない
+                }
+            }
+            i++
+        }
+
+        // 最後に数値バッファに値があれば、数値として入力
+        if (numberBuffer.isNotEmpty()) {
+            calculator.inputNumberString(numberBuffer.toString())
         }
     }
 }
