@@ -18,14 +18,14 @@ class EvaluateExpressionUseCase @Inject constructor(
 
         calculator.clear()
 
-        expr.forEach { ch ->
-            when {
-                ch.isDigit() || ch == '.' -> calculator.inputNumber(ch)
-                ch in listOf('+','-','×','÷','*','/','%') -> calculator.inputOperator(ch)
-                else -> { /* ignore */ }
-            }
-        }
         return try {
+            expr.forEach { ch ->
+                when {
+                    ch.isDigit() || ch == '.' -> calculator.inputNumber(ch)
+                    ch in listOf('+','-','×','÷','*','/','%') -> calculator.inputOperator(ch)
+                    else -> { /* ignore */ }
+                }
+            }
             val result = calculator.evaluate()
             // 小数点以下を .0 なしで表示
             result.toString().removeSuffix(".0")

@@ -4,7 +4,7 @@ import com.example.calculator.domain.model.Token
 import com.example.calculator.domain.model.ShuntingYard
 
 class Calculator {
-  private val tokens = mutableListOf<Token>()
+  private val tokens = ArrayDeque<Token>()
 
   // 数字やドットを入力
   fun inputNumber(digit: Char) {
@@ -29,7 +29,7 @@ class Calculator {
 
   // 評価して結果を返す
   fun evaluate(): Double {
-    val rpn = ShuntingYard(tokens)
+    val rpn = ShuntingYard(tokens.toList())
     return rpn.compute()
   }
 
