@@ -1,4 +1,4 @@
-package com.example.calculator.ui.theme
+package com.example.calculator.presentation.theme
 
 import android.app.Activity
 import android.os.Build
@@ -56,3 +56,4 @@ fun CalculatorTheme(
         content = content
     )
 }
+
