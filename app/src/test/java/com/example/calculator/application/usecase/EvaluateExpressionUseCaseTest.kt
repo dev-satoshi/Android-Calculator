@@ -70,8 +70,6 @@ class EvaluateExpressionUseCaseTest {
 
     @Test
     fun `invokeは無効な式に対してErrorを返すこと`() {
-        // 連続演算子はIllegalStateExceptionを投げ、inputOperator内で発生する
-        // forEach内で例外が発生するが、try-catchでキャッチされて"Error"が返される
         val result = useCase("++")
         assertEquals("Error", result)
     }
