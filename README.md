@@ -1,6 +1,8 @@
 # Calculator
 シンプルで使いやすいAndroid計算機アプリです。
 
+<img width="216" height="480" src="https://github.com/user-attachments/assets/135530aa-6c90-425f-96e8-ad7a14734a1e" />
+
 ## Features
 - 基本的な四則演算（加算、減算、乗算、除算）
 - パーセント計算
