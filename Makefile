@@ -18,3 +18,7 @@ run:
 
 # インストールして起動
 install-run: install run
+
+# テストを実行
+test:
+	./gradlew test

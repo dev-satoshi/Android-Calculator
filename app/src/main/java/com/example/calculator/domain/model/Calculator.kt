@@ -4,11 +4,19 @@ import com.example.calculator.domain.model.Token
 import com.example.calculator.domain.model.ShuntingYard
 
 class Calculator {
-  private val tokens = mutableListOf<Token>()
+  private val tokens = ArrayDeque<Token>()
 
   // 数字やドットを入力
   fun inputNumber(digit: Char) {
     tokens.add(Token.Number("$digit".toDouble()))
+  }
+
+  // 数値文字列を入力（複数桁や小数点対応）
+  fun inputNumberString(numberStr: String) {
+    val number = numberStr.toDoubleOrNull()
+    if (number != null) {
+      tokens.add(Token.Number(number))
+    }
   }
 
   // 演算子を入力
@@ -29,7 +37,7 @@ class Calculator {
 
   // 評価して結果を返す
   fun evaluate(): Double {
-    val rpn = ShuntingYard(tokens)
+    val rpn = ShuntingYard(tokens.toList())
     return rpn.compute()
   }
 
