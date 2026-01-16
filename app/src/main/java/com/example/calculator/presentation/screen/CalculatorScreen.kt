@@ -2,17 +2,15 @@ package com.example.calculator.presentation.screen
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.calculator.presentation.ui.components.CalculatorButton
+import com.example.calculator.presentation.ui.components.DisplayArea
 import com.example.calculator.presentation.viewmodel.CalculatorViewModel
 
 @Composable
@@ -34,19 +32,10 @@ fun CalculatorScreen(
                 .padding(24.dp),
             contentAlignment = Alignment.BottomEnd
         ) {
-            Column(horizontalAlignment = Alignment.End) {
-                Text(
-                    text = state.expression.ifEmpty { "0" },
-                    style = MaterialTheme.typography.displaySmall,
-                    color = Color.White
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = state.result,
-                    style = MaterialTheme.typography.displayLarge,
-                    color = Color.White
-                )
-            }
+            DisplayArea(
+                expression = state.expression,
+                result = state.result
+            )
         }
 
         data class Btn(val label: String, val bgColor: Color, val onClick: ()->Unit)
@@ -96,23 +85,14 @@ fun CalculatorScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 row.forEach { btn ->
-                    Button(
+                    CalculatorButton(
+                        label = btn.label,
+                        backgroundColor = btn.bgColor,
                         onClick = btn.onClick,
                         modifier = Modifier
-                        .weight(1f)
-                        .aspectRatio(1f),
-                        shape = CircleShape,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = btn.bgColor,
-                            contentColor   = Color.White
-                        ),
-                        contentPadding = PaddingValues(0.dp),
-                    ) {
-                        Text(
-                            text = btn.label,
-                            style = MaterialTheme.typography.titleLarge
-                        )
-                    }
+                            .weight(1f)
+                            .aspectRatio(1f)
+                    )
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))

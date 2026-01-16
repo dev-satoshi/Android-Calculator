@@ -6,7 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import com.example.calculator.presentation.screen.CalculatorScreen
-import com.example.calculator.presentation.theme.CalculatorTheme
+import com.example.calculator.presentation.ui.theme.CalculatorTheme
 import com.example.calculator.presentation.viewmodel.CalculatorViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
